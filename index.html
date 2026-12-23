@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meelo | Field Survey</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><img alt="Meelo logo" src="assets/meelo-logo.webp"></div><small>Move better. Serve better.</small></header>
+<main>
+<section class="hero"><div class="kicker">Welcome to Meelo field survey</div><h2>Less hassle,More journeys.<br>Making every mile easier.<br>Your journey, Your way.</h2><p>Choose your survey location below, then the survey category. Ask the relevant questions and record the responses during the interview.</p></section>
+<section class="panel">
+
+<section id="locationScreen">
+<div class="topline"><h2>Select survey location</h2><span class="pill">Step 1 of 2</span></div>
+<p class="notice">Choose the location where you are conducting the survey. The counts show how many surveys have been submitted at each location.</p>
+<p class="status" id="countStatus"></p>
+<div class="role-grid" id="locationGrid"></div>
+</section>
+
+<section id="home" class="hidden">
+<div class="topline"><h2 id="locHeading">Select survey category</h2><span class="pill">Step 2 of 2</span></div>
+<p class="notice">This survey is intended for use by Meelo's survey team while interviewing customers, drivers and conducting field research.</p>
+<div class="role-grid">
+<button class="role" data-role="Customer" type="button"><span class="part">PART A</span><strong>Customer</strong><em class="count" id="catCount-Customer"></em><span>Questions to ask customers about transport needs and travel preferences.</span></button>
+<button class="role" data-role="Driver" type="button"><span class="part">PART B</span><strong>Driver</strong><em class="count" id="catCount-Driver"></em><span>Questions to ask drivers about routes, demand and vehicle availability.</span></button>
+<button class="role" data-role="Surveyor" type="button"><span class="part">PART C</span><strong>Surveyor</strong><em class="count" id="catCount-Surveyor"></em><span>Field research and observations to be completed by the survey team.</span></button>
+</div>
+<div class="actions"><button type="button" class="secondary" id="changeLocBtn">← Change location</button></div>
+</section>
+
+<section id="questionScreen" class="hidden">
+<div class="topline"><h2 id="heading">Survey questions</h2><span class="pill" id="countPill"></span></div>
+<p class="notice" id="intro"></p>
+<form id="surveyForm"><div id="questions"></div>
+<div class="actions"><button type="button" class="secondary" id="backBtn">← Back to categories</button><button type="submit">Save responses ↗</button></div>
+</form>
+</section>
+
+<section id="success" class="hidden success"><div class="check">✓</div><h2>Responses saved!</h2><p class="notice">The survey responses have been saved. The counts will update in a few seconds.</p><button id="another" type="button">Start another survey</button></section>
+
+</section>
+</main>
+<section class="admin"><details><summary>Survey team: export saved responses</summary><p class="notice">Responses are saved locally in this browser and also sent to the Google Sheet. Export the CSV file regularly to keep a backup.</p><div class="actions"><button type="button" id="export">Export responses (CSV)</button><button type="button" class="secondary" id="clear">Clear saved responses</button></div><p class="status" id="status"></p></details></section>
+<footer>© Meelo · Internal field survey</footer>
+<script src="app.js"></script>
+</body></html>
